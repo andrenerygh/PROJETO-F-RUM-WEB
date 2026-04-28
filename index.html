@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog FastAPI - Início</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Meu Blog FastAPI</h1>
+        <nav>
+            <a href="/">Home</a> | 
+            <a href="/create">Criar Novo Post</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Posts Recentes</h2>
+        {% if posts %}
+            <div class="posts-container">
+                {% for post in posts %}
+                    <article class="post-card">
+                        <h3>{{ post.titulo }}</h3>
+                        <p><strong>Resumo:</strong> {{ post.resumo }}</p>
+                        <p><em>Autor: {{ post.autor }}</em></p>
+                        <div class="actions">
+                            <a href="/post/{{ post.id }}">Visualizar</a> | 
+                            <a href="/edit/{{ post.id }}">Editar</a> | 
+                            <form action="/delete/{{ post.id }}" method="post" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+                            </form>
+                        </div>
+                    </article>
+                    <hr>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Nenhum post encontrado.</p>
+        {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', path='/js/script.js') }}"></script>
+</body>
+</html>
